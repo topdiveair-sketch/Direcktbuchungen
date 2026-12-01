@@ -13,6 +13,8 @@ from uuid import uuid4
 
 from flask import Response, jsonify, redirect, render_template_string, request
 
+from booking_guest_count import parse_guest_count
+
 
 HOLD_MINUTES = 10
 DEFAULT_DIRECT_ORIGIN = "https://topdiveair-sketch.github.io"
@@ -204,9 +206,9 @@ def init_paypal_checkout(
             room = str(data.get("room", "")).strip()
             arrival = parse_date(str(data.get("arrival", "")))
             departure = parse_date(str(data.get("departure", "")))
-            adults = max(1, min(2, int(data.get("adults", 2))))
         except Exception as exc:
             raise ValueError("Bitte gültige Reisedaten eingeben.") from exc
+        adults = parse_guest_count(data.get("adults", 2))
         if room != "Bachblick":
             raise ValueError("Derzeit ist ausschließlich Bachblick für Direktbuchungen freigegeben.")
         if room not in rooms or departure <= arrival:

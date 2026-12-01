@@ -28,6 +28,7 @@ from flask import (
 )
 from werkzeug.utils import secure_filename
 from addons import init_addons
+from booking_guest_count import parse_guest_count
 from v6_features import init_v6
 from stability import init_stability
 from zab_os import init_zab_os
@@ -2847,12 +2848,16 @@ def api_availability():
         room = request.form["room"]
         arrival = parse_date(request.form["arrival"])
         departure = parse_date(request.form["departure"])
-        adults = max(1, min(2, int(request.form.get("adults", "2"))))
         breakfast = request.form.get("breakfast") == "true"
         chosen={k:request.form.get(k)=="true" for k in ("breakfast","jause","luggage","dog","baby_bed")}
         coupon_code=request.form.get("coupon_code","")
     except (KeyError, ValueError):
         return jsonify(available=False, message="Bitte gültige Reisedaten eingeben."), 400
+
+    try:
+        adults = parse_guest_count(request.form.get("adults", "2"))
+    except ValueError as exc:
+        return jsonify(available=False, message=str(exc)), 400
 
     ok, message = room_available(room, arrival, departure)
     _record_search_analytics(room, arrival, departure, ok)
@@ -3030,7 +3035,6 @@ def book():
         room = request.form["room"]
         arrival = parse_date(request.form["arrival"])
         departure = parse_date(request.form["departure"])
-        adults = max(1, min(2, int(request.form["adults"])))
         breakfast = request.form.get("breakfast") == "on"
         chosen = {k: request.form.get(k) == "on" for k in ("breakfast", "jause", "luggage", "dog", "baby_bed")}
         coupon_code = request.form.get("coupon_code", "").strip()
@@ -3072,6 +3076,12 @@ def book():
             guest_message = " | ".join(business_notes + ([guest_message] if guest_message else []))
     except (KeyError, ValueError):
         flash("Bitte alle Pflichtfelder korrekt ausfüllen.", "error")
+        return redirect(url_for("index") + "#booking")
+
+    try:
+        adults = parse_guest_count(request.form.get("adults"))
+    except ValueError as exc:
+        flash(str(exc), "error")
         return redirect(url_for("index") + "#booking")
 
     if payment_method == "PayPal":
