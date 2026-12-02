@@ -133,7 +133,11 @@
   <section class="activity-hero">
     <span class="eyebrow">{{ eyebrow }}</span>
     <h1>{{ headline }}</h1>
+    {% if kind == "bike" %}
+    <p>Eine Nacht am Donauradweg in der Wachau: Unser Gartenzimmer in Aggsbach Markt ist bei freien Terminen auch für eine einzelne Etappe buchbar. Fahrräder stehen im versperrbaren Schuppen, E-Bikes können am Haus laden.</p>
+    {% else %}
     <p>{{ intro }}</p>
+    {% endif %}
     {% if kind == "hike" %}
     <aside class="trail-closure-alert" role="note" aria-label="Zeitlich begrenzte Sperre am Welterbesteig">
       <strong>⚠ Zeitlich begrenzte Vollsperre · 19. Oktober bis voraussichtlich 20. November 2026</strong>
@@ -178,6 +182,12 @@
   <section class="activity-card" style="margin-top:24px" aria-label="Ausrüstung und Etappenkomfort">
     <span class="eyebrow">Praktisch für aktive Wachau-Gäste</span>
     <h2>Fahrrad sicher abstellen, Ausrüstung trocknen, persönlich frühstücken</h2>
+    {% if kind == "bike" %}
+    <details>
+      <summary>Fahrradservice auf Anfrage: Leistungen und Bedingungen</summary>
+      <p>{{ intro }}</p>
+    </details>
+    {% endif %}
     <ul class="activity-list">
       <li><strong>Abschließbarer Fahrradschuppen:</strong> sichere Unterbringung für Fahrräder von Übernachtungsgästen.</li>
       <li><strong>E-Bike-Laden:</strong> eine Lademöglichkeit für Gäste ist vorhanden; keine öffentliche Ladestation.</li>
