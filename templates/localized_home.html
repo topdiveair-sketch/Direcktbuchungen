@@ -120,6 +120,14 @@
         <p class="small"><strong>{{ t.wachau_link }}</strong> · {{ t.winter_link }} · {{ t.danube }} · {{ t.trail }}</p>
       </section>
 
+      {% if t.closure_notice_title and t.closure_notice_text %}
+      <aside class="card wide" id="welterbesteig-wegmeldung" aria-labelledby="welterbesteig-wegmeldung-title">
+        <h2 id="welterbesteig-wegmeldung-title">{{ t.closure_notice_title }}</h2>
+        <p>{{ t.closure_notice_text }}</p>
+        <p><a href="https://www.donau.com/touren/umleitung">Donau Niederösterreich · Seeber Rundweg</a></p>
+      </aside>
+      {% endif %}
+
       <section class="card">
         <h3>{{ t.cyclists_title }}</h3>
         <p>{{ t.cyclists }}</p>
