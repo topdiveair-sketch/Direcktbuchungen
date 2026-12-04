@@ -198,6 +198,9 @@
     <div>
       <span class="eyebrow">{{ eyebrow }}</span>
       <h2>{{ subheading }}</h2>
+      {% if canonical.endswith('/wachau-ohne-auto') %}
+      <p><strong>Ab Melk oder Krems:</strong> Nimm den Bus 715 am Nordufer bis <strong>Aggsbach Markt Erholungszentrum</strong>. Prüfe deine Hin- und Rückfahrt für das gewünschte Reisedatum im <a href="https://anachb.vor.at/" rel="noopener noreferrer">VOR-Routenplaner</a>.</p>
+      {% endif %}
       {% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
     </div>
     <div class="review-box">
