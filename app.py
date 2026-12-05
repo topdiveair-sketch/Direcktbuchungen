@@ -2013,9 +2013,9 @@ def seo_landing_context(slug: str) -> dict:
             "hero_image":"images/gartenzimmer-04-web.jpg",
             "hero_image_alt":"Ruhige Business-Unterkunft bei Zuhause am Bach zwischen Melk und Krems",
             "hero_image_caption":"Gartenzimmer für Geschäftsreisende, Servicetechniker, Projektleiter und Fachkräfte.",
-            "secondary_image":"images/gaestekueche-zuhause-am-bach-v2.webp",
-            "secondary_image_alt":"Gästeküche für Geschäftsreisende und Firmenaufenthalte bei Zuhause am Bach",
-            "secondary_image_caption":"Praktische Infrastruktur für mehrtägige berufliche Aufenthalte.",
+            "secondary_image":"images/bad-zuhause-am-bach-v2.webp",
+            "secondary_image_alt":"Privatbad des Gartenzimmers bei Zuhause am Bach in Aggsbach Markt",
+            "secondary_image_caption":"Das Privatbad gehört ausschließlich zum Gartenzimmer.",
             "faq":[
                 {"@type":"Question","name":"Für wen ist die Business-Unterkunft zwischen Melk und Krems gedacht?","acceptedAnswer":{"@type":"Answer","text":"Vor allem für Geschäftsreisende, Servicetechniker, Projektleiter und qualifizierte Fachkräfte, die eine ruhige Unterkunft für ein oder zwei Personen suchen."}},
                 {"@type":"Question","name":"Ist die Unterkunft auch für spezialisierte Monteure geeignet?","acceptedAnswer":{"@type":"Answer","text":"Ja. Qualifizierte Montage-, Service- und Inbetriebnahmeeinsätze sind willkommen, sofern der gewünschte Zeitraum verfügbar ist."}},
