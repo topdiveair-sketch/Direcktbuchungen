@@ -1,3 +1,5 @@
+{% set is_duernstein_advent = request.endpoint == 'event_duernstein_advent_2026' -%}
+{% set event_info_url = 'https://wachauer-advent.eu/besucher/' if is_duernstein_advent else official_url -%}
 <!doctype html>
 <html lang="de">
 <head>
@@ -23,7 +25,7 @@
         "name":{{ page_title|tojson }},
         "description":{{ meta_description|tojson }},
         "about":{"@id":"https://www.zuhauseambach-wachau.at/#unterkunft"},
-        "significantLink":{{ official_url|tojson }}
+        "significantLink":{{ event_info_url|tojson }}
       },
       {
         "@type":"BedAndBreakfast",
@@ -65,12 +67,15 @@
       <div class="fact"><span>Unterkunft</span><strong>Nur 1 Gartenzimmer</strong></div>
       <div class="fact"><span>Planung</span><strong>bis {{ booking_horizon_year }}</strong></div>
     </div>
-    <div class="links"><a class="btn" href="{{ url_for('index') }}#booking">Wunschtermin direkt prüfen</a><a class="hero-secondary" href="{{ official_url }}" target="_blank" rel="noopener">Offizielle Eventinfo</a></div>
+    <div class="links"><a class="btn" href="{{ url_for('index') }}#booking">Wunschtermin direkt prüfen</a><a class="hero-secondary" href="{{ event_info_url }}" target="_blank" rel="noopener">{{ 'Öffnungszeiten und Eintritt beim Veranstalter' if is_duernstein_advent else 'Offizielle Eventinfo' }}</a></div>
   </section>
   <section class="grid">
     <article class="card"><span class="eyebrow">Für den Aufenthalt</span><h2>Warum früh planen?</h2><p>{{ scarcity_text }}</p><p><strong>Früher buchen heißt bei uns: Termin sichern, nicht billiger buchen.</strong></p></article>
     <article class="card"><span class="eyebrow">Aktiv in der Wachau</span><h2>Donauradweg &amp; Welterbesteig mitdenken</h2><p>Wer das Event mit einer Rad- oder Wandertour verbindet, findet bei uns Fahrradunterbringung, E-Bike-Laden, Frühstück auf Wunsch, Trocknungsmöglichkeit und Gepäcktransport auf Anfrage.</p><div class="links"><a href="{{ url_for('activity_donauradweg') }}">Donauradweg</a><a href="{{ url_for('activity_welterbesteig') }}">Welterbesteig</a></div></article>
   </section>
+  {% if is_duernstein_advent %}
+  <section class="card" style="margin-top:22px" aria-labelledby="windis-advent"><h2 id="windis-advent">Dürnstein zum Weiterlesen</h2><p>In Band 15 der Wilden Wachauer Windis erleben Fidel, Gloria und Pia ein Abenteuer auf dem Dürnsteiner Weihnachtsmarkt. Bei Bookmagazin gibt es eine kostenlose Leseprobe.</p><div class="links"><a href="https://bookmagazin.de/genres/kinderbuch/windis-weihnachtsmarkt/">Buchvorstellung und Leseprobe öffnen</a></div></section>
+  {% endif %}
   <section class="card" style="margin-top:22px"><h2>Weitere starke Wachau-Termine</h2><p>Alle bestätigten Nachfragefenster für 2026 bis 2028 sind auf unserer Eventübersicht gebündelt.</p><div class="links"><a class="btn" href="{{ url_for('wachau_events') }}">Eventübersicht öffnen</a><a href="{{ url_for('future_planning') }}">Wachau 2027/2028 planen</a></div></section>
 </main>
 </body></html>
