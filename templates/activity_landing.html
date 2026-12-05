@@ -174,6 +174,12 @@
     <ul class="activity-list">
       {% for fact in route_facts %}<li>{{ fact }}</li>{% endfor %}
     </ul>
+    {% if kind == "bike" %}
+    <aside class="trail-closure-alert" role="note" aria-label="Streckenhinweis für Weißenkirchen">
+      <strong>Umleitung in Weißenkirchen</strong>
+      <p>Wegen Bauarbeiten führt der Donauradweg in Weißenkirchen über den Treppelweg. Schau vor der Abfahrt in den <a href="https://www.donau.com/touren/donauradweg-im-winter-etappe-5-nordufer-emmersdorf-krems" target="_blank" rel="noopener noreferrer">aktuellen Streckenhinweis von Donau Niederösterreich</a> und folge der Beschilderung vor Ort.</p>
+    </aside>
+    {% endif %}
     {% if official_url %}<div class="activity-actions" style="margin-top:18px"><a class="activity-secondary" href="{{ official_url }}" target="_blank" rel="noopener">{{ official_label }}</a></div>{% endif %}
   </section>
   {% endif %}
