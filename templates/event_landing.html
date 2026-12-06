@@ -74,6 +74,11 @@
     <article class="card"><span class="eyebrow">Aktiv in der Wachau</span><h2>Donauradweg &amp; Welterbesteig mitdenken</h2><p>Wer das Event mit einer Rad- oder Wandertour verbindet, findet bei uns Fahrradunterbringung, E-Bike-Laden, Frühstück auf Wunsch, Trocknungsmöglichkeit und Gepäcktransport auf Anfrage.</p><div class="links"><a href="{{ url_for('activity_donauradweg') }}">Donauradweg</a><a href="{{ url_for('activity_welterbesteig') }}">Welterbesteig</a></div></article>
   </section>
   {% if is_duernstein_advent %}
+  <section class="card" style="margin-top:22px" aria-labelledby="advent-ohne-auto">
+    <h2 id="advent-ohne-auto">Ohne Auto zum Adventmarkt</h2>
+    <p>Mit dem Bus 715 kommst du von <strong>Aggsbach Markt Erholungszentrum</strong> nach <strong>Dürnstein Parkplatz P2</strong>. Prüfe vor dem Besuch im VOR-Routenplaner, welche Rückfahrt an deinem Besuchstag bis Aggsbach Markt fährt.</p>
+    <div class="links"><a href="https://anachb.vor.at/">Hin- und Rückfahrt im VOR-Routenplaner prüfen</a><a href="/wachau-ohne-auto">Wachau ohne Auto</a></div>
+  </section>
   <section class="card" style="margin-top:22px" aria-labelledby="windis-advent"><h2 id="windis-advent">Dürnstein zum Weiterlesen</h2><p>In Band 15 der Wilden Wachauer Windis erleben Fidel, Gloria und Pia ein Abenteuer auf dem Dürnsteiner Weihnachtsmarkt. Bei Bookmagazin gibt es eine kostenlose Leseprobe.</p><div class="links"><a href="https://bookmagazin.de/genres/kinderbuch/windis-weihnachtsmarkt/">Buchvorstellung und Leseprobe öffnen</a></div></section>
   {% endif %}
   <section class="card" style="margin-top:22px"><h2>Weitere starke Wachau-Termine</h2><p>Alle bestätigten Nachfragefenster für 2026 bis 2028 sind auf unserer Eventübersicht gebündelt.</p><div class="links"><a class="btn" href="{{ url_for('wachau_events') }}">Eventübersicht öffnen</a><a href="{{ url_for('future_planning') }}">Wachau 2027/2028 planen</a></div></section>
