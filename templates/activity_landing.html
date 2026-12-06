@@ -184,6 +184,19 @@
   </section>
   {% endif %}
 
+  {% if kind == "hike" %}
+  <section class="activity-card" id="sternwandern" style="margin-top:24px" aria-labelledby="sternwandern-title">
+    <span class="eyebrow">Zwei Wandertage, ein Quartier</span>
+    <h2 id="sternwandern-title">Sternwandern ab Aggsbach Markt</h2>
+    <p>Vom Gartenzimmer aus kannst du zwei ganz unterschiedliche Wanderungen machen, ohne das Quartier zu wechseln.</p>
+    <ul>
+      <li><strong>Kurze Runde:</strong> Der <a href="https://www.donau.com/wachau-nibelungengau-kremstal/touren/bireben-rundweg">Bireben-Rundweg</a> startet und endet am Marktplatz in Aggsbach Markt (4,4 km, ca. 1½ Stunden).</li>
+      <li><strong>Längere Tour:</strong> Wenn die ausgeschilderte <a href="https://www.donau.com/touren/umleitung">Seeber-Umleitung nach Emmersdorf</a> am Wandertag begehbar ist, kannst du über diese Variante (rund 19 km) wandern und mit Bus 715 zurückfahren. Bitte prüfe die Wegmeldung und die <a href="https://www.vor.at/wachau">Busverbindung für dein Datum</a> vor dem Start. Beachte die Absperrungen vor Ort.</li>
+    </ul>
+    <div class="activity-actions"><a class="btn" href="{{ url_for('index') }}#booking">Gartenzimmer: freie Termine und Gesamtpreis prüfen</a></div>
+  </section>
+  {% endif %}
+
   <section class="activity-card" style="margin-top:24px" aria-label="Ausrüstung und Etappenkomfort">
     <span class="eyebrow">Praktisch für aktive Wachau-Gäste</span>
     <h2>Fahrrad sicher abstellen, Ausrüstung trocknen, persönlich frühstücken</h2>
