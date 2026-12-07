@@ -82,6 +82,22 @@
   </section>
   <section class="card" style="margin-top:22px" aria-labelledby="windis-advent"><h2 id="windis-advent">Dürnstein zum Weiterlesen</h2><p>In Band 15 der Wilden Wachauer Windis erleben Fidel, Gloria und Pia ein Abenteuer auf dem Dürnsteiner Weihnachtsmarkt. Bei Bookmagazin gibt es eine kostenlose Leseprobe.</p><div class="links"><a href="https://bookmagazin.de/genres/kinderbuch/windis-weihnachtsmarkt/">Buchvorstellung und Leseprobe öffnen</a><a href="https://www.epubli.com/shop/die-wilden-wachauer-windis-auf-dem-duernsteiner-weihnachtsmarkt-9783565882816">Hardcover bei epubli bestellen</a></div></section>
   {% endif %}
+  {% if request.endpoint == 'event_marillenbluete_2027' %}
+  <section class="card" style="margin-top:22px" aria-labelledby="marillenbluete-ohne-auto">
+    <h2 id="marillenbluete-ohne-auto">Zum Marillenblütenmarkt ohne Auto</h2>
+    <p>Der Markt in der Kremser Fußgängerzone ist am <strong>26.–27. März und 2.–3. April 2027</strong> bei freiem Eintritt. Laut Fahrplan fährt die Wachaubahn an allen vier Tagen vom <strong>Bedarfshalt Aggsbach Markt</strong> nach Krems. Prüfe für eine spätere Rückfahrt, wann Bus 715 vom Bahnhof Krems bis <strong>Aggsbach Markt Erholungszentrum</strong> fährt.</p>
+    <p>Die Markttermine stehen fest, die Blüte hängt vom Wetter ab. In Aggsbach Markt blühen die Bäume meist später als in Krems. Schau vor der Anreise auf den aktuellen Blühstand.</p>
+    <div class="links"><a href="https://www.wachaubahn.at/fahrplan/">Wachaubahn-Fahrplan</a><a href="https://anachb.vor.at/">Rückfahrt im VOR-Planer prüfen</a><a href="https://www.donau.com/marillenbluete">Aktueller Blühstand und Webcam</a></div>
+  </section>
+  {% endif %}
+  {% if request.endpoint == 'event_marille_2027' %}
+  <section class="card" style="margin-top:22px" aria-labelledby="marille-windis">
+    <h2 id="marille-windis">Marillenknödel auf dem Teller und im Buch</h2>
+    <p>Das Fest in der Kremser Altstadt läuft vom 8. bis 25. Juli 2027, mit Programm von Mittwoch bis Sonntag innerhalb dieses Zeitraums. Der Eintritt ist frei. Schau vor dem Besuch ins aktuelle Programm.</p>
+    <p>Wer die Wachau mit Kindern entdeckt, kann in Band 3 der Wilden Wachauer Windis weiterlesen: <strong>Der Marillenknödel-Fall</strong>.</p>
+    <div class="links"><a href="https://www.krems.info/alles-marille">Programm beim Veranstalter</a><a href="https://www.epubli.com/shop/der-marillenknoedel-fall-band-3-9783565241750">Taschenbuch und Vorschau bei epubli</a></div>
+  </section>
+  {% endif %}
   <section class="card" style="margin-top:22px"><h2>Weitere starke Wachau-Termine</h2><p>Alle bestätigten Nachfragefenster für 2026 bis 2028 sind auf unserer Eventübersicht gebündelt.</p><div class="links"><a class="btn" href="{{ url_for('wachau_events') }}">Eventübersicht öffnen</a><a href="{{ url_for('future_planning') }}">Wachau 2027/2028 planen</a></div></section>
 </main>
 </body></html>
