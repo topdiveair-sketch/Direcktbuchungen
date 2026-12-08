@@ -211,6 +211,22 @@
     </div>
   </section>
 
+  {% if canonical.endswith('/uebernachten-aggsbach-markt') %}
+  <section class="story-section" id="kulturwanderweg" aria-labelledby="kulturwanderweg-title">
+    <div>
+      <span class="eyebrow">Zu Fuß ab Aggsbach Markt</span>
+      <h2 id="kulturwanderweg-title">Kulturwanderweg: eine kurze Runde vor der Weiterreise</h2>
+      <p>Start und Ziel sind beim Feuerwehrhaus Aggsbach Markt. Die kurze Runde ist laut Gemeinde rund <strong>4,2 km</strong> lang, dauert etwa <strong>1½ Stunden</strong> und hat rund <strong>180 Höhenmeter</strong>. Nach der Bahnbrücke blickst du über die Donau zur Ruine Aggstein. Der Weg führt nicht zur Burg.</p>
+    </div>
+    <div class="review-box">
+      <strong>Karte und Wegbeschreibung</strong>
+      <a href="https://www.aggsbach.gv.at/Tourismus_Freizeit/Tourismus/Wandern/Welterbesteig">Themenweg bei der Gemeinde Aggsbach</a>
+      <small>Bei Schnee oder Glätte die aktuellen Verhältnisse vor Ort prüfen.</small>
+      <small>Zum Weiterlesen: <a href="https://www.epubli.com/shop/das-geheimnis-der-ruine-aggstein-band-9-9783565248179">Das Geheimnis der Ruine Aggstein (Windis, Band 9)</a>.</small>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="feature-strip">
     {% for feature in features %}
     <article><span>{{ feature[0] }}</span><strong>{{ feature[1] }}</strong><small>{{ feature[2] }}</small></article>
