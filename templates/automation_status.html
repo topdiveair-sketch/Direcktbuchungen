@@ -19,6 +19,25 @@
     <article><strong>{{ 'aktiv' if whatsapp_ready else 'bereit, nicht verbunden' }}</strong><span>WhatsApp</span></article>
   </div>
 
+  <section class="admin-panel" id="guest-welcome-messages">
+    <h2>WhatsApp – Willkommensgruß für Neubuchungen</h2>
+    <p>Ab Buchungsdatum 09.12.2026 wird für jede bestätigte Direktbuchung mit noch nicht erfolgter Abreise automatisch ein persönlicher Gruß vorbereitet. Keine Nachricht wird ohne manuelles Absenden verschickt. Bitte prüfen, ob der Gast über WhatsApp kontaktiert werden darf und die Nachricht nicht bereits erhalten hat.</p>
+    {% for welcome in new_guest_welcomes %}
+      <details style="margin:12px 0;padding:12px;border:1px solid #bbb;border-radius:8px">
+        <summary style="cursor:pointer"><strong>{{ welcome.name or 'Gastname fehlt' }}</strong> · Buchung {{ welcome.id }} · {{ welcome.arrival }} – {{ welcome.departure }} · vorbereitet</summary>
+        <p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ welcome.text }}</p>
+        {% if welcome.link %}
+        <a class="btn" href="{{ welcome.link }}" target="_blank" rel="noopener noreferrer">WhatsApp öffnen – Nachricht prüfen und senden</a>
+        {% else %}
+        <p>Keine eindeutige internationale Telefonnummer oder kein Gastname vorhanden. Bitte die Buchungsdaten prüfen.</p>
+        {% endif %}
+      </details>
+    {% else %}
+      <p>Keine neuen bestätigten Buchungen für die Willkommensnachricht vorhanden.</p>
+    {% endfor %}
+    <small>Es gibt keinen automatischen Versand- oder Zustellnachweis. Wiederholtes Öffnen sendet nichts.</small>
+  </section>
+
   <section class="admin-panel" id="guest-whatsapp-preview">
     <h2>WhatsApp – Gästekontakte nach Ankunftsjahr</h2>
     <p>Kontaktnamen im Format JJJJMMTT Nachname Vorname. Die Auswahl berücksichtigt nur bereits erreichte Ankunftstage, keine bestätigte Abreise. Kontakte aus Google Kontakte als CSV lokal auswählen; nichts wird an den Server übertragen oder gespeichert.</p>

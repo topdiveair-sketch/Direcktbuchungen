@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from flask import jsonify, redirect, render_template, url_for
+from guest_welcome import welcome_drafts
 
 
 VIENNA = ZoneInfo("Europe/Vienna")
@@ -962,6 +963,7 @@ def init_host_automation(app, db, require_admin, db_path):
             runs = conn.execute(
                 "SELECT * FROM automation_runs ORDER BY updated_at DESC LIMIT 30"
             ).fetchall()
+            new_guest_welcomes = welcome_drafts(conn, _now().date())
         whatsapp_ready = all(
             os.environ.get(name, "").strip()
             for name in ("WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_GRAPH_VERSION")
@@ -975,6 +977,7 @@ def init_host_automation(app, db, require_admin, db_path):
             runs=runs,
             gap_nights=_gap_nights(),
             whatsapp_ready=whatsapp_ready,
+            new_guest_welcomes=new_guest_welcomes,
         )
 
     @app.get("/health/automation")
