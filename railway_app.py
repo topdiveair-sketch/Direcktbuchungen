@@ -347,7 +347,17 @@ room_available_in_conn = master_room_available_in_conn
 # HYBRID keeps the existing Booking/iCal safety barrier. In MASTER mode the
 # operator can explicitly let PayPal trust the OS calendar, or it happens
 # automatically while the Booking channel is globally closed.
-checkout_sync_room = make_master_checkout_sync(app, db, sync_room)
+_legacy_checkout_sync_room = make_master_checkout_sync(app, db, sync_room)
+
+
+def checkout_sync_room(room):
+    # No new payment reservation against an empty/unconfirmed master feed.
+    # This leaves existing payment callbacks and booking records untouched.
+    try:
+        core_app.read_live_master_calendar()
+    except Exception:
+        return 0, "ZAB OS Master-Kalender nicht bestätigt."
+    return _legacy_checkout_sync_room(room)
 
 init_payment_hold(app, db)
 from bank_booking import init_bank_booking
