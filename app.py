@@ -2912,7 +2912,10 @@ def api_calendar():
     live_ok = False
     live_updated = ""
     live_source = ""
+    _, sync_status = sync_room(room)
     try:
+        if sync_status != "Synchronisierung erfolgreich.":
+            raise ValueError("provider_sync_failed")
         payload, ranges = read_live_master_calendar()
         live_ok = True
         live_updated = str(payload.get("updatedAt") or "")
@@ -2935,10 +2938,6 @@ def api_calendar():
     # Booking/iCal vor der Anzeige frisch synchronisieren und seine Sperren
     # als Sicherheitsnetz über den Masterkalender legen. Der Master kann leer
     # oder verzögert sein; Booking-Belegungen dürfen dadurch nie "free" werden.
-    _, sync_status = sync_room(room)
-    if sync_status != "Synchronisierung erfolgreich.":
-        live_ok = False
-        states = {day: "unknown" for day in states}
 
     # Eigene Direktbuchungen und Booking/iCal-Sperren werden immer zusätzlich
     # berücksichtigt.
@@ -2982,6 +2981,17 @@ def api_calendar():
         while current < min(next_month, end_d):
             states[current.isoformat()] = state
             current += timedelta(days=1)
+
+    # Keep manual master and direct-channel closures visible even when the OS is offline.
+    if env_flag("ZAB_CLOUD_CALENDAR_AUTHORITY"):
+        try:
+            overlay = app.extensions["zab_master_direct_states"](room, first, next_month)
+            for day, state in overlay.items():
+                if state in ("closed", "blocked") and states.get(day) not in ("direct", "pending"):
+                    states[day] = "booking"
+        except Exception:
+            live_ok = False
+            states = {day: ("unknown" if state == "free" else state) for day, state in states.items()}
 
     return jsonify(
         room="Gartenzimmer",
