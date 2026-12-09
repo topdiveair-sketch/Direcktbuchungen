@@ -3805,6 +3805,9 @@ def automatic_cancelled_booking_cleanup():
 
 
 init_db()
+# Shadow ingestion only: existing checkout safety remains unchanged.
+from os_calendar_snapshot import install as install_os_calendar_snapshot
+install_os_calendar_snapshot(app, db, lambda: env_value('OS_SYNC_TOKEN'))
 cleanup_cancelled_bookings(14)
 init_addons(app, DB_PATH, db, require_admin, ROOMS, PAYPAL_EMAIL)
 init_demand_analytics(app, db, require_admin)
