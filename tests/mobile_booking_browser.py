@@ -2,6 +2,7 @@
 No checkout session, reservation, payment or production system is touched.
 """
 import json
+from datetime import date, timedelta
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -57,8 +58,13 @@ with sync_playwright() as playwright:
         assert png_width <= width + 2, f"Full-page screenshot wider than viewport at {width}px: {png_width}px"
         assert viewport_metrics["doc"] <= width + 2, f"Document overflow at {width}px"
         if width == 390:
-            page.locator("#arrival").fill("2026-11-12")
-            page.locator("#departure").fill("2026-11-13")
+            # Keep the mock booking in the future so the existing three-day
+            # bank-transfer rule is tested rather than accidentally violated.
+            earliest = date.fromisoformat(page.locator("#arrival").get_attribute("min"))
+            arrival_day = earliest + timedelta(days=7)
+            departure_day = arrival_day + timedelta(days=1)
+            page.locator("#arrival").fill(arrival_day.isoformat())
+            page.locator("#departure").fill(departure_day.isoformat())
             page.locator("#checkAvailability").click()
             page.locator("#stayTotal").get_by_text("120", exact=False).wait_for(timeout=20000)
             assert "5,20" in page.locator("#taxAmount").inner_text()
