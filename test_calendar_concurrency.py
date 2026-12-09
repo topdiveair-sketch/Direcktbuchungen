@@ -150,7 +150,8 @@ class ConcurrentHomepageTests(unittest.TestCase):
     def test_public_quote_and_checkout_use_same_final_price(self):
         def fetch(req, **kwargs):
             if 'direct-booking-calendar' in req.full_url:
-                return response('{"ok":true,"events":[],"source":"test"}')
+                # A nonempty master fixture with an unrelated occupied night.
+                return response('{"ok":true,"events":[{"start":"2026-01-01","end":"2026-01-02"}],"source":"test"}')
             return response(feed(1))
 
         arrival = date.today() + timedelta(days=10)
@@ -177,6 +178,25 @@ class ConcurrentHomepageTests(unittest.TestCase):
                     self.assertEqual(sum(row['rate'] for row in first['nightly_rates']), first['room_total'])
                     if breakfast:
                         self.assertGreater(first['total'], first['room_total'])
+
+    def test_empty_master_blocks_public_and_checkout(self):
+        def fetch(req, **kwargs):
+            if 'direct-booking-calendar' in req.full_url:
+                return response('{"ok":true,"events":[],"source":"test"}')
+            return response(feed(1))
+        arrival = date.today() + timedelta(days=10)
+        payload = {'room': 'Bachblick', 'arrival': arrival.isoformat(),
+                   'departure': (arrival + timedelta(days=3)).isoformat(), 'adults': 2}
+        with patch('urllib.request.urlopen', side_effect=fetch):
+            client = self.app.test_client()
+            public = client.post('/api/availability', data=payload)
+            checkout = client.post('/api/paypal/quote', json=payload)
+            self.assertFalse(public.get_json()['available'])
+            self.assertEqual(checkout.status_code, 409)
+            self.assertFalse(checkout.get_json()['available'])
+            calendar = client.get(f'/api/calendar?room=Bachblick&year={arrival.year}&month={arrival.month}').get_json()
+            self.assertFalse(calendar['live'])
+            self.assertNotEqual(calendar['days'][arrival.isoformat()], 'free')
 
     def test_health_diagnostics_bypass_booking_cleanup_and_notification_hooks(self):
         client = self.app.test_client()

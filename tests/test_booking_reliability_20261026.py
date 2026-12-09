@@ -98,5 +98,52 @@ class CheckoutGuardTests(unittest.TestCase):
         self.assertIn("bankLabel.textContent=T.bank", html)
 
 
+class MasterFeedSafetyTests(unittest.TestCase):
+    def setup_feed(self, payload):
+        import json
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps(payload).encode("utf-8")
+        env = dict(json=json, date=date, MASTER_CALENDAR_URL="https://invalid.example/",
+                   urllib=SimpleNamespace(request=SimpleNamespace(
+                       Request=lambda *a, **k: None,
+                       urlopen=lambda *a, **k: Response())),
+                   parse_date=lambda s: date.fromisoformat(s),
+                   overlaps=lambda a,b,c,d: a<d and c<b)
+        load_function("app.py", "read_live_master_calendar", env)
+        return load_function("app.py", "live_master_availability", env)
+
+    def test_empty_or_invalid_master_never_confirms_free(self):
+        for payload in ({"ok": True, "events": []},
+                        {"ok": False, "events": []},
+                        {"ok": True, "events": [{"start": "2026-12-11"}]},
+                        {"ok": True, "events": [{"start": "2026-12-12", "end": "2026-12-11"}]}):
+            fn = self.setup_feed(payload)
+            self.assertIsNone(fn(date(2026,12,11), date(2026,12,12))[0])
+
+    def test_valid_master_overlap_and_nonoverlap(self):
+        fn = self.setup_feed({"ok": True, "events": [{"start": "2026-12-11", "end": "2026-12-12"}]})
+        self.assertIs(fn(date(2026,12,11), date(2026,12,12))[0], False)
+        self.assertIs(fn(date(2026,12,12), date(2026,12,13))[0], True)
+
+    def test_checkout_guard_fails_closed_without_legacy_call(self):
+        def unavailable():
+            raise ValueError("empty")
+        calls = []
+        env = dict(core_app=SimpleNamespace(read_live_master_calendar=unavailable),
+                   _legacy_checkout_sync_room=lambda room: calls.append(room) or (1, "Synchronisierung erfolgreich."))
+        fn = load_function("railway_app.py", "checkout_sync_room", env)
+        self.assertNotEqual(fn("Bachblick")[1], "Synchronisierung erfolgreich.")
+        self.assertEqual(calls, [])
+        env["core_app"].read_live_master_calendar = lambda: ({}, [(date(2026,12,11), date(2026,12,12))])
+        self.assertEqual(fn("Bachblick"), (1, "Synchronisierung erfolgreich."))
+        self.assertEqual(calls, ["Bachblick"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

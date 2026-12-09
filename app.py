@@ -1243,23 +1243,36 @@ def os_direct_prices():
 
 MASTER_CALENDAR_URL = "https://web-production-907d68.up.railway.app/api/direct-booking-calendar"
 
+def read_live_master_calendar():
+    """Temporary fail-closed barrier for the diagnosed empty OS master feed.
+
+    Fetch timestamps alone do not prove that the local OS transmitted its bookings.
+    Until the upstream sync is repaired, an empty feed is unconfirmed, not free.
+    """
+    req = urllib.request.Request(
+        MASTER_CALENDAR_URL,
+        headers={"Cache-Control": "no-cache", "User-Agent": "ZAB-Homepage/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=8) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    events = payload.get("events")
+    if payload.get("ok") is not True or not isinstance(events, list) or not events:
+        raise ValueError("OS master calendar empty or unconfirmed")
+    ranges = []
+    for event in events:
+        start_d = parse_date(str(event["start"])[:10])
+        end_d = parse_date(str(event["end"])[:10])
+        if end_d <= start_d:
+            raise ValueError("Invalid master calendar interval")
+        ranges.append((start_d, end_d))
+    return payload, ranges
+
+
 def live_master_availability(arrival: date, departure: date) -> tuple[bool | None, str]:
     """Return True=free, False=blocked, None=live check unavailable."""
     try:
-        req = urllib.request.Request(
-            MASTER_CALENDAR_URL,
-            headers={"Cache-Control": "no-cache", "User-Agent": "ZAB-Homepage/1.0"},
-        )
-        with urllib.request.urlopen(req, timeout=8) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        events = payload.get("events")
-        if payload.get("ok") is not True or not isinstance(events, list):
-            return None, "Die Verfügbarkeit kann gerade nicht bestätigt werden. Bitte versuche es später erneut oder kontaktiere uns direkt."
-        for event in events:
-            if not event.get("start") or not event.get("end"):
-                continue
-            start_d = parse_date(str(event["start"])[:10])
-            end_d = parse_date(str(event["end"])[:10])
+        _, ranges = read_live_master_calendar()
+        for start_d, end_d in ranges:
             if overlaps(arrival, departure, start_d, end_d):
                 return False, "Unser Gartenzimmer ist an diesem Termin leider schon vergeben."
         return True, "Das Gartenzimmer ist laut Live-Kalender verfügbar."
@@ -2890,28 +2903,19 @@ def api_calendar():
     live_updated = ""
     live_source = ""
     try:
-        live_url = "https://web-production-907d68.up.railway.app/api/direct-booking-calendar"
-        req = urllib.request.Request(live_url, headers={"Cache-Control": "no-cache", "User-Agent": "ZAB-Homepage/1.0"})
-        with urllib.request.urlopen(req, timeout=8) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        events = payload.get("events")
-        if payload.get("ok") is True and isinstance(events, list):
-            live_ok = True
-            live_updated = str(payload.get("updatedAt") or "")
-            live_source = str(payload.get("source") or "Live-Kalender")
-            current = first
-            while current < next_month:
-                states[current.isoformat()] = "free"
+        payload, ranges = read_live_master_calendar()
+        live_ok = True
+        live_updated = str(payload.get("updatedAt") or "")
+        live_source = str(payload.get("source") or "Live-Kalender")
+        current = first
+        while current < next_month:
+            states[current.isoformat()] = "free"
+            current += timedelta(days=1)
+        for start_d, end_d in ranges:
+            current = max(first, start_d)
+            while current < min(next_month, end_d):
+                states[current.isoformat()] = "booking"
                 current += timedelta(days=1)
-            for event in events:
-                if not event.get("start") or not event.get("end"):
-                    continue
-                start_d = parse_date(event["start"][:10])
-                end_d = parse_date(event["end"][:10])
-                current = max(first, start_d)
-                while current < min(next_month, end_d):
-                    states[current.isoformat()] = "booking"
-                    current += timedelta(days=1)
     except Exception:
         current = first
         while current < next_month:
