@@ -24,6 +24,9 @@ jobs:
           python -m pip install Flask==3.1.1 requests==2.32.5
           python -m unittest -v test_daily_report.py
 
+      - name: Public calendar monitor regressions
+        run: python -m unittest -v test_direct_booking_calendar_check.py
+
       - name: JavaScript syntax checks
         run: |
           node --check scripts/update-booking-calendar.js
