@@ -356,14 +356,15 @@ _legacy_checkout_sync_room = make_master_checkout_sync(app, db, sync_room)
 
 
 def checkout_sync_room(room):
-    # No new payment reservation against an empty/unconfirmed master feed.
-    # This leaves existing payment callbacks and booking records untouched.
+    # Refresh provider imports first: stale imports must be recoverable.
+    count, status = sync_room(room)
+    if status != "Synchronisierung erfolgreich.":
+        return count, status
     try:
         core_app.read_live_master_calendar()
     except Exception:
-        return 0, "ZAB OS Master-Kalender nicht bestätigt."
-    # Keep all independent provider feeds mandatory even in legacy master mode.
-    return sync_room(room)
+        return 0, "Master-Kalender nicht bestätigt."
+    return count, status
 
 init_payment_hold(app, db)
 from bank_booking import init_bank_booking
