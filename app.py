@@ -1246,25 +1246,34 @@ def os_direct_prices():
 
 # The OS publishes authenticated occupancy snapshots directly into our persistent DB.
 # Never infer availability from an empty legacy feed or a missing/stale snapshot.
-def read_live_master_calendar():
+def _calendar_authority_payload(conn):
     from os_calendar_snapshot import read
+    if not env_flag("ZAB_CLOUD_CALENDAR_AUTHORITY"):
+        return read(conn)
+    from cloud_calendar_authority import read_cloud
+    return read_cloud(conn, _calendar_sources_for_room("Bachblick"))
+
+def read_live_master_calendar():
     with db() as conn:
-        payload = read(conn)
+        payload = _calendar_authority_payload(conn)
     ranges = [(parse_date(day), parse_date(day) + timedelta(days=1))
               for day in payload["blocked_nights"]]
     return dict(payload, updatedAt=payload["captured_at"],
-                source="ZAB OS Kalenderbrücke"), ranges
+                source=payload.get("source", "ZAB OS Kalenderbrücke")), ranges
 
 def os_snapshot_guard(conn, room, arrival, departure):
-    from os_calendar_snapshot import availability
     if room != "Bachblick":
         return False, "Unbekanntes Zimmer."
     try:
-        if not availability(conn, arrival, departure):
+        payload = _calendar_authority_payload(conn)
+        if not parse_date(payload["coverage_start"]) <= arrival < departure <= parse_date(payload["coverage_end"]):
+            raise ValueError("outside coverage")
+        blocked = set(payload["blocked_nights"])
+        if any((arrival + timedelta(days=i)).isoformat() in blocked for i in range((departure-arrival).days)):
             return False, "Unser Gartenzimmer ist an diesem Termin leider schon vergeben."
     except Exception:
         return False, "Die Verfügbarkeit kann gerade nicht bestätigt werden. Bitte kontaktiere uns direkt."
-    return True, "OS-Kalender bestätigt."
+    return True, "Kalender bestätigt."
 
 
 def live_master_availability(arrival: date, departure: date) -> tuple[bool | None, str]:
