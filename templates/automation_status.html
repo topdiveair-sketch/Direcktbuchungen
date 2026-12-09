@@ -19,6 +19,23 @@
     <article><strong>{{ 'aktiv' if whatsapp_ready else 'bereit, nicht verbunden' }}</strong><span>WhatsApp</span></article>
   </div>
 
+  <section class="admin-panel" id="guest-whatsapp-preview">
+    <h2>WhatsApp – Gästekontakte nach Ankunftsjahr</h2>
+    <p>Kontaktnamen im Format JJJJMMTT Nachname Vorname. Die Auswahl berücksichtigt nur bereits erreichte Ankunftstage, keine bestätigte Abreise. Kontakte aus Google Kontakte als CSV lokal auswählen; nichts wird an den Server übertragen oder gespeichert.</p>
+    <p><label for="gw-file">Kontakte (CSV)</label> <input id="gw-file" type="file" accept=".csv,text/csv,text/tab-separated-values"></p>
+    <p><label for="gw-year">Jahrgang</label> <select id="gw-year"></select> <label><input id="gw-older" type="checkbox" checked> Ältere Jahrgänge einschließen</label></p>
+    <p><label for="gw-message">Persönlicher Nachrichtentext (Platzhalter: &#123;name&#125;)</label></p>
+    <textarea id="gw-message" rows="5" style="width:100%;max-width:760px">Hallo &#123;name&#125;,
+wir wünschen frohe Weihnachten, erholsame Feiertage und alles Gute für das neue Jahr!
+Herzliche Grüße aus der Wachau
+Laura und Hans – Zuhause am Bach</textarea>
+    <p>Bitte für jede Person prüfen, ob sie diese Nachricht erhalten darf. Eindeutige internationale Telefonnummern werden nur einmal berücksichtigt. Gesperrte Kontakte aus der Spalte WhatsApp-Sperre werden ausgeschlossen. Keine Gruppen- oder Sammelnachrichten, kein automatisches Absenden.</p>
+    <button id="gw-clear" type="button">Lokale Auswahl löschen</button>
+    <p id="gw-status" role="status" aria-live="polite">Noch keine Datei ausgewählt.</p>
+    <div id="gw-results"></div>
+    <small>Ausgelöste Öffnungen werden bis zum Neuladen übersprungen; sie sind kein Versand- oder Zustellnachweis. Die WhatsApp-Sitzung und das Absenden bleiben unter deiner Kontrolle.</small>
+  </section>
+
   <section class="admin-panel">
     <h2>Systemampel</h2>
     {% set active_alerts = alerts|selectattr('active','equalto',1)|list %}
@@ -84,5 +101,6 @@
     {% for r in runs %}<p><strong>{{ r.run_key }}</strong> · {{ r.status }} · {{ r.updated_at }}</p>{% else %}<p>Noch keine Läufe protokolliert.</p>{% endfor %}
   </section>
 </main>
+<script src="{{ url_for('static', filename='js/guest_whatsapp_preview.js') }}" defer></script>
 </body>
 </html>
