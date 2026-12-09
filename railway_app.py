@@ -335,10 +335,15 @@ _legacy_room_available_in_conn = core_app.room_available_in_conn
 
 
 def master_room_available_in_conn(conn, room, arrival, departure):
+    # All payment and booking transactions must re-check the snapshot on their
+    # existing DB transaction, including coverage and freshness.
+    ok, message = _legacy_room_available_in_conn(conn, room, arrival, departure)
+    if not ok:
+        return False, message
     checker = app.extensions.get("zab_master_room_available")
     if checker:
         return checker(conn, room, arrival, departure, "direct")
-    return _legacy_room_available_in_conn(conn, room, arrival, departure)
+    return True, message
 
 
 core_app.room_available_in_conn = master_room_available_in_conn
@@ -357,7 +362,8 @@ def checkout_sync_room(room):
         core_app.read_live_master_calendar()
     except Exception:
         return 0, "ZAB OS Master-Kalender nicht bestätigt."
-    return _legacy_checkout_sync_room(room)
+    # Keep all independent provider feeds mandatory even in legacy master mode.
+    return sync_room(room)
 
 init_payment_hold(app, db)
 from bank_booking import init_bank_booking

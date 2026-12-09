@@ -771,6 +771,9 @@ def overlaps(a_start: date, a_end: date, b_start: date, b_end: date) -> bool:
 
 
 def room_available_in_conn(conn: sqlite3.Connection, room: str, arrival: date, departure: date) -> tuple[bool, str]:
+    ok, message = os_snapshot_guard(conn, room, arrival, departure)
+    if not ok:
+        return False, message
     local = conn.execute(
         """
         SELECT arrival, departure FROM bookings
@@ -1241,37 +1244,35 @@ def os_direct_prices():
     )
 
 
-MASTER_CALENDAR_URL = "https://web-production-907d68.up.railway.app/api/direct-booking-calendar"
-
+# The OS publishes authenticated occupancy snapshots directly into our persistent DB.
+# Never infer availability from an empty legacy feed or a missing/stale snapshot.
 def read_live_master_calendar():
-    """Temporary fail-closed barrier for the diagnosed empty OS master feed.
+    from os_calendar_snapshot import read
+    with db() as conn:
+        payload = read(conn)
+    ranges = [(parse_date(day), parse_date(day) + timedelta(days=1))
+              for day in payload["blocked_nights"]]
+    return dict(payload, updatedAt=payload["captured_at"],
+                source="ZAB OS Kalenderbrücke"), ranges
 
-    Fetch timestamps alone do not prove that the local OS transmitted its bookings.
-    Until the upstream sync is repaired, an empty feed is unconfirmed, not free.
-    """
-    req = urllib.request.Request(
-        MASTER_CALENDAR_URL,
-        headers={"Cache-Control": "no-cache", "User-Agent": "ZAB-Homepage/1.0"},
-    )
-    with urllib.request.urlopen(req, timeout=8) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    events = payload.get("events")
-    if payload.get("ok") is not True or not isinstance(events, list) or not events:
-        raise ValueError("OS master calendar empty or unconfirmed")
-    ranges = []
-    for event in events:
-        start_d = parse_date(str(event["start"])[:10])
-        end_d = parse_date(str(event["end"])[:10])
-        if end_d <= start_d:
-            raise ValueError("Invalid master calendar interval")
-        ranges.append((start_d, end_d))
-    return payload, ranges
+def os_snapshot_guard(conn, room, arrival, departure):
+    from os_calendar_snapshot import availability
+    if room != "Bachblick":
+        return False, "Unbekanntes Zimmer."
+    try:
+        if not availability(conn, arrival, departure):
+            return False, "Unser Gartenzimmer ist an diesem Termin leider schon vergeben."
+    except Exception:
+        return False, "Die Verfügbarkeit kann gerade nicht bestätigt werden. Bitte kontaktiere uns direkt."
+    return True, "OS-Kalender bestätigt."
 
 
 def live_master_availability(arrival: date, departure: date) -> tuple[bool | None, str]:
     """Return True=free, False=blocked, None=live check unavailable."""
     try:
-        _, ranges = read_live_master_calendar()
+        payload, ranges = read_live_master_calendar()
+        if not parse_date(payload["coverage_start"]) <= arrival < departure <= parse_date(payload["coverage_end"]):
+            raise ValueError("outside OS coverage")
         for start_d, end_d in ranges:
             if overlaps(arrival, departure, start_d, end_d):
                 return False, "Unser Gartenzimmer ist an diesem Termin leider schon vergeben."
@@ -2909,7 +2910,7 @@ def api_calendar():
         live_source = str(payload.get("source") or "Live-Kalender")
         current = first
         while current < next_month:
-            states[current.isoformat()] = "free"
+            states[current.isoformat()] = ("free" if parse_date(payload["coverage_start"]) <= current < parse_date(payload["coverage_end"]) else "unknown")
             current += timedelta(days=1)
         for start_d, end_d in ranges:
             current = max(first, start_d)
