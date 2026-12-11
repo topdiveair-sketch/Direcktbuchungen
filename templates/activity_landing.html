@@ -132,16 +132,16 @@
     <h1>{{ headline }}</h1>
     <p>{{ intro }}</p>
     {% if kind == "hike" %}
-    <aside class="trail-closure-alert" role="note" aria-label="Zeitlich begrenzte Sperre am Welterbesteig">
-      <strong>⚠ Zeitlich begrenzte Vollsperre · 19. Oktober bis voraussichtlich 20. November 2026</strong>
-      <p>Die amtliche Mitteilung betrifft den bezeichneten Streckenabschnitt des Welterbesteigs am Glatzberg (Revierteil Bachleiten). Dieser Abschnitt ist vollständig gesperrt. Auch die Bachleiten-Forststraße ist gesperrt und darf nicht als Ausweichroute benutzt werden.</p>
-      <p>Die Sperrmitteilung bezieht sich nur auf diesen bezeichneten Abschnitt; sie macht keine Aussage zum aktuellen Zustand anderer Etappen. Bitte prüfe vor dem Start die <a href="https://www.aggsbach.gv.at/Forstliches_Sperrgebiet_-_Welterbesteig_Wachau_Teilabschnitt_Glatzberg" target="_blank" rel="noopener noreferrer">amtliche Mitteilung der Marktgemeinde Aggsbach vom 14. Oktober 2026</a> auf mögliche Aktualisierungen oder eine frühere Aufhebung. Hinweisstand: 18. Oktober 2026.</p>
+    <aside class="trail-closure-alert" role="note" aria-label="Aktuelle Wegeinformationen">
+      <strong>Wegezustand vor der Wanderung prüfen</strong>
+      <p>Die im Oktober 2026 gemeldete Sperre am Glatzberg (Bachleiten) war voraussichtlich bis 20. November befristet. Eine Aufhebung ist hier nicht bestätigt. Bitte prüfe vor dem Start die <a href="https://www.aggsbach.gv.at/Forstliches_Sperrgebiet_-_Welterbesteig_Wachau_Teilabschnitt_Glatzberg" target="_blank" rel="noopener noreferrer">amtlichen Wegeinformationen der Gemeinde</a> und die offiziellen Welterbesteig-Informationen. Gesperrte Wege nicht betreten.</p>
     </aside>
     {% endif %}
     <div class="activity-actions">
       <a class="btn" href="{{ url_for('index') }}#booking">{{ cta }}</a>
       <a class="activity-secondary" href="{{ url_for('index') }}">Zuhause am Bach ansehen</a>
     </div>
+    <p>Ein Gartenzimmer für maximal zwei Gäste in Aggsbach Markt am Nordufer der Donau. Aktuellen Preis und freie Termine direkt prüfen; Frühstück auf Wunsch, Gepäcktransport auf Anfrage.</p>
     <strong>Auch 1 Nacht ist grundsätzlich möglich – ideal für eine einzelne Rad- oder Wanderetappe. Termine für {{ booking_horizon_year }} können bereits angefragt werden.</strong>
   </section>
 
@@ -184,6 +184,13 @@
     <p>Wer eine Etappe mit einem starken Wachau-Termin verbindet, kann zusätzlich unsere Event- und Frühplaner-Seiten nutzen.</p>
     <div class="activity-actions">
       <a class="btn" href="{{ url_for('seo_eine_nacht_wachau') }}">Nur 1 Nacht in der Wachau?</a>
+      {% if kind == "bike" %}
+      <a class="activity-secondary" href="/unterkunft-welterbesteig-wachau">Unterkunft am Welterbesteig</a>
+      <a class="activity-secondary" href="/radpausen-donauradweg-wachau">Radpausen am Donauradweg planen</a>
+      {% else %}
+      <a class="activity-secondary" href="/unterkunft-donauradweg-wachau">Unterkunft am Donauradweg</a>
+      <a class="activity-secondary" href="/welterbesteig-wachau-packliste">Packliste für den Welterbesteig</a>
+      {% endif %}
       <a class="activity-secondary" href="{{ url_for('future_planning') }}">Wachau 2027/2028 planen</a>
       <a class="activity-secondary" href="{{ url_for('wachau_events') }}">Starke Wachau-Termine</a>
     </div>
