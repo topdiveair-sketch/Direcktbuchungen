@@ -650,7 +650,7 @@ def gateway_seo_unterkunft_wachau():
 @app.get("/unterkunft-welterbesteig-wachau")
 def seo_welterbesteig():
     return _seo_landing(
-        title="Welterbesteig Wachau Unterkunft Aggsbach | 1 Nacht möglich",
+        title="Welterbesteig Wachau: Übernachtung in Aggsbach Markt | 1 Nacht",
         description="Welterbesteig Wachau Unterkunft in Aggsbach Markt: Gartenzimmer ab 99 €, auch 1 Nacht möglich, Frühstück und Gepäcktransport. Direkt Termin prüfen.",
         canonical=_CANONICAL_ORIGIN + "/unterkunft-welterbesteig-wachau",
         official_url="https://www.niederoesterreich.at/touren/welterbesteig-wachau",
@@ -661,7 +661,7 @@ def seo_welterbesteig():
         subheading="Für Wanderer, die eine Nacht in der Wachau brauchen",
         paragraphs=[
             "Zuhause am Bach in Aggsbach Markt richtet sich gezielt an Wanderer am Welterbesteig Wachau. Wer für eine Etappe ein ruhiges Zimmer sucht, kann das Gartenzimmer grundsätzlich auch nur für eine Nacht buchen, sofern der Termin verfügbar ist.",
-            "Frühstück und Gepäcktransport können auf Wunsch ergänzt werden. Damit eignet sich die Unterkunft besonders für Gäste, die morgens direkt zur nächsten Wachau-Etappe weiterziehen möchten.",
+            "Das Gartenzimmer mit eigenem Bad ist für maximal zwei Personen gedacht. Frühstück auf Wunsch und Gepäcktransport auf Anfrage erleichtern die Planung der nächsten Wanderetappe. Aggsbach Markt liegt am nördlichen Donauufer.",
             "Preis und Live-Verfügbarkeit werden direkt auf der offiziellen Website geprüft. Der Einstiegspreis liegt bei 99 € pro Nacht; an einzelnen stark nachgefragten Terminen können Preis und Mindestaufenthalt abweichen.",
             "Für die aktuelle Routenplanung verweisen wir zusätzlich auf die offiziellen Informationen zum Welterbesteig Wachau bei Niederösterreich Tourismus.",
         ],
@@ -683,7 +683,7 @@ def seo_welterbesteig():
 @app.get("/unterkunft-donauradweg-wachau")
 def seo_donauradweg():
     return _seo_landing(
-        title="Donauradweg Unterkunft Aggsbach Wachau | E-Bike & 1 Nacht",
+        title="Donauradweg Wachau: Übernachtung in Aggsbach Markt | E-Bike",
         description="Donauradweg Unterkunft in Aggsbach Markt: ab 99 €, auch 1 Nacht möglich, Fahrrad sicher abstellen, E-Bike laden, Frühstück und Gepäcktransport.",
         canonical=_CANONICAL_ORIGIN + "/unterkunft-donauradweg-wachau",
         official_url="https://www.donau.com/donauradweg",
@@ -694,7 +694,7 @@ def seo_donauradweg():
         subheading="Für Radreisende, die unkompliziert eine Etappennacht brauchen",
         paragraphs=[
             "Zuhause am Bach in Aggsbach Markt ist auf Radfahrer am Donauradweg Wachau ausgerichtet. Das Gartenzimmer kann grundsätzlich auch nur für eine Nacht gebucht werden, sofern der Termin verfügbar ist.",
-            "Fahrräder können sicher untergebracht werden, für E-Bikes gibt es eine Lademöglichkeit. Frühstück und Gepäcktransport können auf Wunsch ergänzt werden.",
+            "Für die Radreise zwischen Melk und Krems bietet sich Aggsbach Markt am Nordufer als Etappenstopp an. Das Gartenzimmer mit eigenem Bad ist für maximal zwei Personen gedacht. Ein geschützter Fahrradraum, E-Bike-Lademöglichkeit, Frühstück auf Wunsch und Gepäcktransport auf Anfrage erleichtern die Weiterreise.",
             "Preis und Live-Verfügbarkeit werden direkt auf der offiziellen Website geprüft. Der Einstiegspreis liegt bei 99 € pro Nacht; an einzelnen stark nachgefragten Terminen können Preis und Mindestaufenthalt abweichen.",
             "Für die aktuelle Streckenplanung verweisen wir zusätzlich auf die offiziellen Informationen zum Donauradweg von Donau Niederösterreich.",
         ],
