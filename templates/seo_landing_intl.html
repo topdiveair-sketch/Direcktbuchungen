@@ -6,19 +6,7 @@
 <meta name="description" content="{{ description }}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ canonical }}">
-<link rel="alternate" hreflang="de" href="https://www.zuhauseambach-wachau.at/unterkunft-wachau">
-<link rel="alternate" hreflang="de-AT" href="https://www.zuhauseambach-wachau.at/unterkunft-wachau">
-<link rel="alternate" hreflang="de-DE" href="https://www.zuhauseambach-wachau.at/wachau-urlaub-deutschland-schweiz">
-<link rel="alternate" hreflang="en" href="https://www.zuhauseambach-wachau.at/en/wachau-accommodation">
-<link rel="alternate" hreflang="cs" href="https://www.zuhauseambach-wachau.at/cs/ubytovani-wachau">
-<link rel="alternate" hreflang="sk" href="https://www.zuhauseambach-wachau.at/sk/ubytovanie-wachau">
-<link rel="alternate" hreflang="hu" href="https://www.zuhauseambach-wachau.at/hu/wachau-szallas">
-<link rel="alternate" hreflang="nl" href="https://www.zuhauseambach-wachau.at/nl/accommodatie-wachau">
-<link rel="alternate" hreflang="pl" href="https://www.zuhauseambach-wachau.at/pl/nocleg-wachau">
-<link rel="alternate" hreflang="it" href="https://www.zuhauseambach-wachau.at/it/alloggio-wachau">
-<link rel="alternate" hreflang="fr" href="https://www.zuhauseambach-wachau.at/fr/hebergement-wachau">
-<link rel="alternate" hreflang="de-CH" href="https://www.zuhauseambach-wachau.at/ch/wachau-unterkunft">
-<link rel="alternate" hreflang="x-default" href="https://www.zuhauseambach-wachau.at/unterkunft-wachau">
+{% include "wachau_accommodation_hreflang.html" %}
 <meta property="og:type" content="website"><meta property="og:locale" content="{{ locale }}">
 <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
@@ -32,7 +20,7 @@
 </style>
 </head>
 <body>
-<header class="intl-hero"><div class="intl-wrap"><strong>Zuhause am Bach · Wachau</strong><h1>{{ h1 }}</h1><p>{{ lead }}</p><a class="intl-cta" href="/?lang={{ lang }}#booking">{{ booking }}</a><p><strong>{{ "Telefon v češtině" if lang == "cs" else "Telefon po slovensky" }}:</strong> <a href="tel:+436646437526">+43 664 6437526</a></p></div></header>
+<header class="intl-hero"><div class="intl-wrap"><strong>Zuhause am Bach · Wachau</strong><h1>{{ h1 }}</h1><p>{{ lead }}</p><a class="intl-cta" href="/?lang={{ lang }}#booking">{{ booking }}</a><p>{% if lang == "cs" %}<strong>Telefon v češtině:</strong> {% elif lang == "sk" %}<strong>Telefon po slovensky:</strong> {% endif %}<a href="tel:+436646437526">+43 664 6437526</a></p></div></header>
 <main class="intl-wrap">
 <section class="intl-grid">
 {% for item in cards %}<article class="intl-card"><h2>{{ item[0] }}</h2><p>{{ item[1] }}</p></article>{% endfor %}
@@ -42,14 +30,24 @@
 <article class="intl-card"><h2>{{ location_title }}</h2><p>{{ location_text }}</p></article>
 <article class="intl-card"><h2>{{ language_title }}</h2><p>{{ language_text }}</p></article>
 </section>
+{% if lang == 'en' %}
+<section class="intl-card">
+  <h2>What to know before booking</h2>
+  <ul>
+    <li>The garden room sleeps one or two people. Its private bathroom is across the hall.</li>
+    <li>One-night stays are available when the room is free. Check your dates for the current total price.</li>
+    <li>Three resident greyhounds live in the house and may be in shared areas. Guests cannot bring pets.</li>
+  </ul>
+</section>
+{% endif %}
 <section class="intl-seo-links">
 <h2>Explore the Wachau</h2>
 <nav aria-label="Related Wachau pages">
-<a href="/unterkunft-wachau">Wachau accommodation</a>
-<a href="/unterkunft-donauradweg-wachau">Danube Cycle Path</a>
-<a href="/unterkunft-welterbesteig-wachau">Wachau World Heritage Trail</a>
-<a href="/unterkunft-jauerling-wachau">Jauerling</a>
-<a href="/1-nacht-wachau">One-night stays</a>
+<a href="/unterkunft-wachau" hreflang="de">Wachau accommodation</a>
+<a href="/unterkunft-donauradweg-wachau" hreflang="de">Danube Cycle Path</a>
+<a href="/unterkunft-welterbesteig-wachau" hreflang="de">Wachau World Heritage Trail</a>
+<a href="/unterkunft-jauerling-wachau" hreflang="de">Jauerling</a>
+<a href="/1-nacht-wachau" hreflang="de">One-night stays</a>
 </nav>
 </section>
 </main>

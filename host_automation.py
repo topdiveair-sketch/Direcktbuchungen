@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import logging
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -9,6 +10,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+
+from public_seo_checks import public_seo_checks
 
 from flask import jsonify, redirect, render_template, url_for
 from guest_welcome import welcome_drafts
@@ -567,18 +570,14 @@ def init_host_automation(app, db, require_admin, db_path):
     def _seo_self_check():
         base = os.environ.get("PUBLIC_SITE_URL", "https://www.zuhauseambach-wachau.at").rstrip("/")
         active = set()
-        checks = [
-            ("home", base + "/", ('<link rel="canonical"', "application/ld+json")),
-            ("robots", base + "/robots.txt", ("sitemap",)),
-            ("sitemap", base + "/sitemap.xml", ("<urlset",)),
-        ]
-        for name, url, needles in checks:
+        checks = public_seo_checks(base)
+        for name, (url, validate) in checks.items():
             key = f"seo:{name}"
             try:
                 response = requests.get(url, timeout=(4, 10), headers={"User-Agent": "ZAB-Automation/1.0"})
                 if response.status_code == 429:
                     # A throttled probe does not establish a missing or broken page.
-                    # The worker retries on its next normal cycle (about 5 minutes).
+                    # The SEO check is retried in the next six-hour slot.
                     with db() as conn:
                         conn.execute(
                             """INSERT INTO automation_seo_rate_limits(check_name,consecutive_429,updated_at)
@@ -617,8 +616,7 @@ def init_host_automation(app, db, require_admin, db_path):
                         "Seiteninhalt nicht geprüft.",
                     )
                     continue
-                body = response.text.lower()
-                missing = [needle for needle in needles if needle.lower() not in body]
+                missing = validate(response)
                 if missing:
                     active.add(key)
                     _upsert_alert(
@@ -636,6 +634,7 @@ def init_host_automation(app, db, require_admin, db_path):
                 active.add(key)
                 _upsert_alert(key, "warning", f"SEO-Selbsttest {name} nicht erreichbar: {str(exc)[:180]}")
         _resolve_alerts("seo:", active)
+        return len(checks), len(active)
 
     def _daily_backup():
         now = _now()
@@ -909,8 +908,22 @@ def init_host_automation(app, db, require_admin, db_path):
         # prevents duplicate probes when the worker restarts or is invoked manually.
         seo_now = _now()
         seo_slot = f"{seo_now.date().isoformat()}:{seo_now.hour // 6}"
-        if _run_once_key(f"seo-self-check:{seo_slot}", "6-hour public SEO check"):
-            _seo_self_check()
+        seo_key = f"seo-self-check:v2:{seo_slot}"
+        if _run_once_key(seo_key, "6-hour public SEO check"):
+            checked, flagged = _seo_self_check()
+            with db() as conn:
+                conn.execute(
+                    "UPDATE automation_runs SET details=?, updated_at=? WHERE run_key=?",
+                    (
+                        f"SEO: {checked} Prüfungen, {flagged} auffällig oder gedrosselt",
+                        _iso_now(),
+                        seo_key,
+                    ),
+                )
+            logging.getLogger("gunicorn.error").info(
+                "Rainsoft public SEO checks: checked=%d flagged_or_rate_limited=%d",
+                checked, flagged,
+            )
         _daily_backup()
         _daily_report()
         _queue_2026_review_campaign()

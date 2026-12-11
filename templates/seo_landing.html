@@ -8,10 +8,14 @@
   <meta name="description" content="{{ description }}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="{{ canonical }}">
+  {% if accommodation_language_cluster %}
+  {% include "wachau_accommodation_hreflang.html" %}
+  {% else %}
   <link rel="alternate" hreflang="de" href="{{ canonical }}">
   <link rel="alternate" hreflang="de-AT" href="{{ canonical }}">
   <link rel="alternate" hreflang="de-DE" href="{{ canonical }}">
   <link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+  {% endif %}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:title" content="{{ title }}">

@@ -99,7 +99,7 @@
   }
   </script>
   <style>
-    .activity-main{max-width:1120px;margin:0 auto;padding:34px 20px 70px}
+    .activity-main{overflow-wrap:anywhere;max-width:1120px;margin:0 auto;padding:34px 20px 70px}
     .activity-hero{display:grid;gap:16px;padding:36px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#f6fbf8,#fffaf0);box-shadow:0 16px 40px rgba(23,55,47,.09)}
     .activity-hero h1{margin:0;font-size:clamp(36px,6vw,62px);line-height:1.02}
     .activity-hero p{max-width:820px;margin:0;color:var(--muted);font-size:18px;line-height:1.65}
@@ -109,16 +109,21 @@
     .activity-card{padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 28px rgba(23,55,47,.07)}
     .activity-card h2{margin-top:0;font-size:clamp(27px,4vw,38px)}
     .activity-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-    .activity-list li{display:flex;gap:10px;align-items:flex-start;font-weight:760;color:#314841}
-    .activity-list li:before{content:"✓";display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:950}
+    .activity-list li{position:relative;padding-inline-start:34px;font-weight:760;color:#314841}
+    .activity-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:950}
     .planning-box{margin-top:24px;padding:28px;border-radius:20px;background:#153f35;color:#fff}
     .planning-box h2{margin:0 0 10px;color:#fff}
     .planning-box p{margin:0 0 18px;max-width:830px;line-height:1.65;color:#e8f3ef}
     .activity-faq{margin-top:24px}
     .activity-faq details{padding:17px 0;border-bottom:1px solid var(--line)}
     .activity-faq summary{font-weight:850;cursor:pointer}
-    @media(max-width:760px){.activity-grid{grid-template-columns:1fr}.activity-hero{padding:24px}.activity-main{padding-inline:14px}}
-    .trail-closure-alert{margin:4px 0 0;padding:16px 18px;border:2px solid #a84d08;border-left-width:7px;border-radius:12px;background:#fff4e5;color:#30251c;line-height:1.55;text-align:left;box-shadow:0 8px 22px rgba(88,48,12,.08)}\n    .trail-closure-alert>strong{display:block;color:#783800;margin-bottom:8px}\n    .trail-closure-alert p{margin:7px 0;color:#493b30;font-size:16px;line-height:1.6}\n    .trail-closure-alert a{color:#14533c;font-weight:800;text-decoration:underline;text-underline-offset:2px}\n    @media(max-width:760px){.trail-closure-alert{margin-top:0;padding:12px 13px;font-size:.95rem}.trail-closure-alert p{font-size:.95rem}}\n  </style>
+    @media(max-width:760px){.activity-grid{grid-template-columns:minmax(0,1fr)}.activity-hero{padding:24px}.activity-main{padding-inline:14px}}
+    .trail-closure-alert{margin:4px 0 0;padding:16px 18px;border:2px solid #a84d08;border-left-width:7px;border-radius:12px;background:#fff4e5;color:#30251c;line-height:1.55;text-align:left;box-shadow:0 8px 22px rgba(88,48,12,.08)}
+    .trail-closure-alert>strong{display:block;color:#783800;margin-bottom:8px}
+    .trail-closure-alert p{margin:7px 0;color:#493b30;font-size:16px;line-height:1.6}
+    .trail-closure-alert a{color:#14533c;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:760px){.trail-closure-alert{margin-top:0;padding:12px 13px;font-size:.95rem}.trail-closure-alert p{font-size:.95rem}}
+  </style>
 </head>
 <body>
 <header class="topbar" style="max-width:1180px;margin:0 auto;padding:18px 20px">

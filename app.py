@@ -1659,6 +1659,14 @@ def index():
     return response
 
 
+@app.get("/index.html", strict_slashes=False)
+def redirect_legacy_homepage():
+    target = url_for("index")
+    if request.query_string:
+        target += "?" + request.query_string.decode("ascii", errors="replace")
+    return redirect(target, code=301)
+
+
 PUBLIC_HOME_LANGUAGES = ("en", "cs", "sk", "hu", "nl", "pl", "it", "es", "fr", "ch", "ar")
 
 
@@ -2150,12 +2158,12 @@ def seo_landing_context(slug: str) -> dict:
 
 @app.get("/unterkunft-wachau")
 def seo_unterkunft_wachau():
-    return render_template("seo_landing.html", **seo_landing_context("wachau"))
+    return render_template("seo_landing.html", accommodation_language_cluster=True, **seo_landing_context("wachau"))
 
 
 @app.get("/wachau-urlaub-deutschland-schweiz")
 def seo_wachau_dach():
-    return render_template("seo_landing.html", **seo_landing_context("dach"))
+    return render_template("seo_landing.html", accommodation_language_cluster=True, **seo_landing_context("dach"))
 
 
 @app.get("/cs/ubytovani-wachau")
@@ -2212,13 +2220,13 @@ def seo_sk_wachau():
 
 def _intl_wachau_page(lang: str):
     pages = {
-        "en": dict(locale="en_GB", title="Wachau accommodation between Melk and Krems | Zuhause am Bach",
-            description="Small personal accommodation in the Wachau between Melk and Krems. Danube Cycle Path, Wachau World Heritage Trail, Jauerling, breakfast and direct booking.",
+        "en": dict(locale="en_GB", title="Wachau accommodation for cyclists & hikers | Zuhause am Bach",
+            description="Stay in Aggsbach Markt between Melk and Krems on the Danube Cycle Path and Wachau World Heritage Trail. One-night stays, secure bike storage and e-bike charging.",
             canonical="https://www.zuhauseambach-wachau.at/en/wachau-accommodation",
             h1="Accommodation in the Wachau between Melk and Krems",
-            lead="A quiet, personal place to stay in Aggsbach Markt for cyclists, hikers and guests exploring the Wachau.",
+            lead="Stay in Aggsbach Markt, Austria, between Melk and Krems. The private garden room is a quiet overnight stop for cyclists on the Danube Cycle Path and hikers on the Welterbesteig Wachau.",
             booking="Check availability & price",
-            cards=[("Danube Cycle Path","Secure bicycle storage, e-bike charging and practical support for your Danube cycling stage."),("Wachau World Heritage Trail","A quiet base for hiking stages and walking days in the Wachau."),("Melk & Krems","Aggsbach Markt lies between Melk and Krems and works well as a base for exploring the region."),("Jauerling & winter","Combine your stay with Jauerling, winter walks and Advent visits in the Wachau.")],
+            cards=[("Danube Cycle Path","Leave your bike in the lockable shed, charge your e-bike and dry your cycling kit before the next stage. Breakfast is available by advance order."),("Wachau World Heritage Trail","Use Aggsbach Markt as an overnight stop on the Wachau World Heritage Trail (Welterbesteig Wachau). Ask ahead about luggage transport and check the route guide for current trail conditions."),("Melk & Krems","Aggsbach Markt lies between Melk and Krems and works well as a base for exploring the region."),("Jauerling & winter","Combine your stay with Jauerling, winter walks and Advent visits in the Wachau.")],
             direct_title="Book direct on the official website",direct_text="Check current availability and the direct price with Zuhause am Bach. Questions and special requests go straight to your hosts.",
             location_title="A base for the Wachau",location_text="The Danube, Melk, Krems, Spitz, Dürnstein and other Wachau destinations can be combined easily from Aggsbach Markt.",
             language_title="International guests welcome",language_text="Direct booking information is available in English, with personal contact before and during your stay."),
