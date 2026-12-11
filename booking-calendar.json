@@ -5,18 +5,6 @@
   "masterUrl": "https://web-production-907d68.up.railway.app/calendar/public/Bachblick.ics",
   "events": [
     {
-      "start": "2026-11-15",
-      "end": "2026-11-16",
-      "summary": "CLOSED - Not available",
-      "source": "Booking iCal Sicherheitsabgleich"
-    },
-    {
-      "start": "2026-11-20",
-      "end": "2026-11-23",
-      "summary": "CLOSED - Not available",
-      "source": "Booking iCal Sicherheitsabgleich"
-    },
-    {
       "start": "2026-12-16",
       "end": "2026-12-17",
       "summary": "CLOSED - Not available",
@@ -47,12 +35,12 @@
       "source": "Booking iCal Sicherheitsabgleich"
     },
     {
-      "start": "2027-11-15",
-      "end": "2028-05-15",
+      "start": "2027-12-10",
+      "end": "2028-06-11",
       "summary": "CLOSED - Not available",
       "source": "Booking iCal Sicherheitsabgleich"
     }
   ],
-  "updatedAt": "15.11.2026, 10:19:37",
-  "updatedAtIso": "2026-11-15T09:19:37.437Z"
+  "updatedAt": "11.12.2026, 09:09:10",
+  "updatedAtIso": "2026-12-11T08:09:10.038Z"
 }
